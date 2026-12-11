@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --font-sans: var(--font-noto-sans), "Noto Sans Devanagari", "Kohinoor Devanagari", "Nirmala UI", "Mangal", ui-sans-serif, system-ui, sans-serif;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+}
+
+:root {
+  --background: #f6f8f7;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --muted: #eef2f0;
+  --muted-foreground: #475569;
+  --border: #dbe3df;
+  --input: #c5d0cb;
+  --ring: #0b5d3b;
+  /* Brand colours are overridden per pharmacy (inline style on <body>). */
+  --brand: #0b5d3b;
+  --brand-soft: #ddf3e7;
+  --brand-foreground: #ffffff;
+  --danger: #b42318;
+  --danger-soft: #fef3f2;
+  --warning: #93370d;
+  --warning-soft: #fffaeb;
+  --success: #05603a;
+  --success-soft: #ecfdf3;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-feature-settings: "kern";
+}
+
+:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* Devanagari needs a little more line height to avoid clipping matras. */
+:lang(hi) {
+  line-height: 1.7;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  body {
+    background: #fff;
+    font-size: 10pt;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  table {
+    page-break-inside: auto;
+  }
+  tr {
+    page-break-inside: avoid;
+  }
+  thead {
+    display: table-header-group;
+  }
+}
+
+.print-only {
+  display: none;
+}

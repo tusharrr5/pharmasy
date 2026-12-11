@@ -1,0 +1,16 @@
+{
+  "slug": "example-medicos",
+  "legal_name": "Example Medicos",
+  "pharmacy_type": "retail",
+  "address_line1": "Shop 1, Example Road",
+  "locality": "Example Nagar",
+  "city": "Lucknow",
+  "district": "Lucknow",
+  "pin_code": "226001",
+  "phone": "0522 000 0000",
+  "email": "contact@example.com",
+  "website_url": "https://example-medicos.example.com",
+  "domains": ["example-medicos.example.com"],
+  "owner": { "email": "owner@example.com", "display_name": "Owner" },
+  "managers": [{ "email": "manager@example.com", "display_name": "Counter manager", "role": "manager" }]
+}
