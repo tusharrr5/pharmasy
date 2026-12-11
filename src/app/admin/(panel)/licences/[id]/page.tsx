@@ -17,7 +17,7 @@ export default async function EditLicencePage({ params }: { params: Promise<{ id
   return (
     <div className="space-y-4">
       <Link href="/admin/licences" className="text-sm text-brand underline">← {t.common.back}</Link>
-      <h1 className="text-2xl font-bold">{t.admin.licences.edit}</h1>
+      <h1 className="font-display text-[28px] font-semibold leading-tight text-foreground sm:text-[32px]">{t.admin.licences.edit}</h1>
       <Card>
         <CardContent className="pt-5">
           <LicenceForm

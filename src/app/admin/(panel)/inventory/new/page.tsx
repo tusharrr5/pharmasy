@@ -11,7 +11,7 @@ export default async function NewMedicinePage() {
   return (
     <div className="space-y-4">
       <Link href="/admin/inventory" className="text-sm text-brand underline">← {t.common.back}</Link>
-      <h1 className="text-2xl font-bold">{t.admin.inventory.add}</h1>
+      <h1 className="font-display text-[28px] font-semibold leading-tight text-foreground sm:text-[32px]">{t.admin.inventory.add}</h1>
       <p className="text-sm text-muted-foreground">{t.admin.inventory.intro}</p>
       <Card>
         <CardContent className="pt-5">

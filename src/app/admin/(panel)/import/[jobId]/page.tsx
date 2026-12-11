@@ -59,7 +59,7 @@ export default async function ImportJobPage({ params }: { params: Promise<{ jobI
     <div className="space-y-5">
       <div>
         <Link href="/admin/import" className="text-sm text-brand underline">← {t.common.back}</Link>
-        <h1 className="mt-1 text-2xl font-bold">{L.title}</h1>
+        <h1 className="font-display mt-1 text-[28px] font-semibold leading-tight text-foreground sm:text-[32px]">{L.title}</h1>
         <p className="text-sm text-muted-foreground break-all">{job.file_name as string} · {n(job.total_rows)} rows · {job.status as string}</p>
       </div>
       <Alert variant="info">{L.draftOnly}</Alert>

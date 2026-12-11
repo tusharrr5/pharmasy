@@ -100,7 +100,7 @@ test.describe("public pharmacy website", () => {
     await page.goto(RETAIL + "/stock");
     await page.getByTestId("language-switch").click();
     await expect(page.locator("html")).toHaveAttribute("lang", "hi");
-    await expect(page.locator("h1")).toHaveText("दवा स्टॉक सूची");
+    await expect(page.locator("h1")).toHaveText("दवाओं का स्टॉक और एक्सपायरी");
     await expect(page).toHaveURL(/\/stock$/);
     await page.getByTestId("language-switch").click();
     await expect(page.locator("html")).toHaveAttribute("lang", "en");

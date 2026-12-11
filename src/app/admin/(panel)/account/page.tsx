@@ -11,7 +11,7 @@ export default async function AccountPage() {
   const A = t.admin.account;
   return (
     <div className="max-w-md space-y-4">
-      <h1 className="text-2xl font-bold">{A.title}</h1>
+      <h1 className="font-display text-[28px] font-semibold leading-tight text-foreground sm:text-[32px]">{A.title}</h1>
       <p className="text-sm text-muted-foreground">{ctx.user.email}</p>
       <Card>
         <CardContent className="pt-5">

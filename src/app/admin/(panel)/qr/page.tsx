@@ -16,7 +16,7 @@ export default async function QrPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-bold">{Q.title}</h1>
+        <h1 className="font-display text-[28px] font-semibold leading-tight text-foreground sm:text-[32px]">{Q.title}</h1>
         <p className="text-sm text-muted-foreground">{Q.intro}</p>
       </div>
       {!ctx.pharmacy.website_url ? <Alert variant="info">{Q.noUrl}</Alert> : null}

@@ -81,6 +81,19 @@ Applying changes only the draft. Publishing is still a separate, explicit step. 
 
 Public pages are fully server-rendered (no streaming skeleton) and use system Devanagari fonts for Hindi, which keeps LCP under 1 s on Lighthouse's simulated mobile profile.
 
+## Public design system (redesign, Dec 2026)
+
+- Tokens live in `src/app/globals.css` (forest `#104B38`, sage `#DCEBE1`, background `#FAFBF9`). Inter is used for UI, tables and data. Playfair Display (`font-display`) is used only for editorial headings, and Hindi headings fall back to sans. `.tabular` is applied to numbers.
+- The page width comes from `container-site` (max 1440px). Each public page wraps itself in `PageShell` and `PageTitle` (`components/site/bits.tsx`).
+- The header nav's active state comes from `usePathname` in a client component (`components/site/nav.tsx`), because layouts don't re-render on client navigation. The language switcher's return path works the same way (`current-path-input.tsx`). The full nav appears at ≥1280px; below that a menu button is shown.
+- Availability (`AvailabilityStatus`) and expiry (`ExpiryStatus`, `lib/dates.ts#expiryStatus`) are separate indicators. Expired stock is never shown as available.
+- Migration `20261211000000_public_redesign.sql` is additive and backward-compatible:
+  - `pharmacies.hero_image_path` holds an optional homepage banner, uploaded in Admin → Settings. Without one, a bundled image captioned "Illustrative image" is shown.
+  - `pharmacy_settings.near_expiry_days` (default 60, range 0–365) is set in Admin → Disclosure settings.
+  - Both columns are exposed through `public_pharmacy_profiles`.
+  - `search_public_inventory` gains `p_expiry` (`expired|near|valid|none`). It filters on the *masked* expiry, so a pharmacy that hides expiry dates cannot have them inferred through the filter (covered by `tests/db/expiry.test.ts`).
+- Directions links are not shown for demo pharmacies, whose addresses are fictional.
+
 ## QR and posters
 
 `src/lib/qr.ts` generates PNG and SVG (via `qrcode`, error correction Q) and PDFs (via `pdfkit`, with Noto Sans and Noto Sans Devanagari embedded). The A4 poster is black-and-white: logo, name, licence number, large QR, URL, and the fixed English and Hindi sentences. The QR URL is the pharmacy's `website_url`, else its primary domain, else the current origin.

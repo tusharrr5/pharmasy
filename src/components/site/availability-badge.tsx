@@ -1,12 +1,2 @@
-import { Badge } from "@/components/ui/badge";
-import type { Dictionary } from "@/lib/i18n/en";
-import type { PublicInventoryRow } from "@/lib/supabase/types";
-
-export function AvailabilityBadge({ value, t }: { value: PublicInventoryRow["availability"]; t: Dictionary }) {
-  const variant = value === "in_stock" ? "success" : value === "low_stock" ? "warning" : value === "unknown" ? "neutral" : "danger";
-  return (
-    <Badge variant={variant} data-availability={value}>
-      {t.availability[value]}
-    </Badge>
-  );
-}
+// Kept for existing imports; the component now lives with the other status indicators.
+export { AvailabilityStatus as AvailabilityBadge } from "@/components/site/stock-status";

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatDateIST, formatDateTimeIST, formatExpiry, stockFreshness, todayIST } from "@/lib/dates";
+import { expiryStatus, formatDateIST, formatDateTimeIST, formatExpiry, stockFreshness, todayIST } from "@/lib/dates";
 
 describe("IST date handling", () => {
   it("formats timestamps in Asia/Kolkata", () => {
@@ -32,5 +32,28 @@ describe("stockFreshness", () => {
   });
   it("respects a custom interval", () => {
     expect(stockFreshness("2026-11-12T06:00:00Z", 14, now).status).toBe("current");
+  });
+});
+
+describe("expiryStatus (separate from stock availability)", () => {
+  // 20:00 UTC on 1 Nov is already 2 Nov in IST.
+  const now = new Date("2026-11-01T20:00:00Z");
+  it("uses the IST calendar day", () => {
+    expect(expiryStatus("2026-11-01", 60, now)).toBe("expired");
+    expect(expiryStatus("2026-11-02", 60, now)).toBe("near");
+  });
+  it("applies the near-expiry threshold inclusively", () => {
+    expect(expiryStatus("2027-01-01", 60, now)).toBe("near"); // 2 Nov + 60 days = 1 Jan
+    expect(expiryStatus("2027-01-02", 60, now)).toBe("valid");
+    expect(expiryStatus("2026-11-30", 0, now)).toBe("valid");
+  });
+  it("month-only expiries are stored as month end and are not shifted", () => {
+    expect(expiryStatus("2026-11-30", 60, new Date("2026-11-30T12:00:00Z"))).toBe("near");
+    expect(expiryStatus("2026-10-31", 60, now)).toBe("expired");
+  });
+  it("never invents a status when no expiry is published", () => {
+    expect(expiryStatus(null, 60, now)).toBe("none");
+    expect(expiryStatus("", 60, now)).toBe("none");
+    expect(expiryStatus("08/2027", 60, now)).toBe("none");
   });
 });

@@ -2,7 +2,7 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import sharp from "sharp";
 
-export type UploadKind = "logo" | "photo" | "document";
+export type UploadKind = "logo" | "photo" | "hero" | "document";
 
 export class UploadError extends Error {
   constructor(public reason: "too_large" | "type" | "unsafe" | "empty") {
@@ -13,6 +13,7 @@ export class UploadError extends Error {
 const LIMITS: Record<UploadKind, number> = {
   logo: 2 * 1024 * 1024,
   photo: 2 * 1024 * 1024,
+  hero: 4 * 1024 * 1024,
   document: 5 * 1024 * 1024,
 };
 
@@ -63,6 +64,11 @@ export async function prepareUpload(file: File, kind: UploadKind): Promise<Prepa
       out = await image.resize({ width: 512, height: 512, fit: "inside", withoutEnlargement: true }).png({ compressionLevel: 9 }).toBuffer();
       contentType = "image/png";
       ext = "png";
+    } else if (kind === "hero") {
+      // Wide banner image; re-encoded to WebP well under the 2 MB public-assets bucket limit.
+      out = await image.resize({ width: 1920, height: 1280, fit: "inside", withoutEnlargement: true }).webp({ quality: 78 }).toBuffer();
+      contentType = "image/webp";
+      ext = "webp";
     } else if (kind === "photo") {
       out = await image.resize({ width: 600, height: 750, fit: "inside", withoutEnlargement: true }).jpeg({ quality: 82, mozjpeg: true }).toBuffer();
       contentType = "image/jpeg";

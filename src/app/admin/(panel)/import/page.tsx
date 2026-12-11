@@ -22,7 +22,7 @@ export default async function ImportPage({ searchParams }: { searchParams: Promi
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-bold">{t.admin.import.title}</h1>
+        <h1 className="font-display text-[28px] font-semibold leading-tight text-foreground sm:text-[32px]">{t.admin.import.title}</h1>
         <p className="text-sm text-muted-foreground">{t.admin.import.intro}</p>
       </div>
       {sp.cancelled ? <Alert variant="success">{t.admin.import.cancelled}</Alert> : null}

@@ -42,7 +42,7 @@ export default async function InventoryPage({ searchParams }: { searchParams: Pr
     <div className="space-y-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold">{t.admin.inventory.title}</h1>
+          <h1 className="font-display text-[28px] font-semibold leading-tight text-foreground sm:text-[32px]">{t.admin.inventory.title}</h1>
           <p className="text-sm text-muted-foreground">{t.admin.inventory.intro}</p>
         </div>
         <div className="flex flex-wrap gap-2">

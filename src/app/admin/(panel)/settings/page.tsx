@@ -19,12 +19,13 @@ export default async function SettingsPage() {
   const F = S.fields;
   const hours = new Map((p.business_hours as BusinessHour[]).map((h) => [h.day, h]));
   const logoUrl = publicStorageUrl("public-assets", p.logo_path);
+  const heroUrl = publicStorageUrl("public-assets", p.hero_image_path);
   const owner = isOwner(ctx.role);
   const opt = t.common.optional;
 
   return (
     <div className="space-y-5">
-      <h1 className="text-2xl font-bold">{S.title}</h1>
+      <h1 className="font-display text-[28px] font-semibold leading-tight text-foreground sm:text-[32px]">{S.title}</h1>
       <ActionForm action={saveSettings} className="space-y-5" testId="settings-form" encType="multipart/form-data">
         <Card>
           <CardHeader><CardTitle>{S.profile}</CardTitle></CardHeader>
@@ -108,6 +109,19 @@ export default async function SettingsPage() {
               <FieldErrorFor name="logo" />
             </div>
             {logoUrl ? <CheckField name="remove_logo" label={S.removeLogo} /> : null}
+            <div className="space-y-2 border-t border-border pt-4">
+              {heroUrl ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={heroUrl} alt={S.heroImage} className="h-24 w-40 rounded-md border border-border object-cover" />
+              ) : null}
+              <div className="space-y-1">
+                <Label htmlFor="hero_image">{S.heroImage}</Label>
+                <input id="hero_image" name="hero_image" type="file" accept="image/png,image/jpeg,image/webp" className="block w-full text-sm" aria-describedby="hero_image-hint hero_image-error" />
+                <p id="hero_image-hint" className="text-xs text-muted-foreground">{S.heroImageHelp}</p>
+                <FieldErrorFor name="hero_image" />
+              </div>
+              {heroUrl ? <CheckField name="remove_hero_image" label={S.removeHeroImage} /> : null}
+            </div>
             <div className="flex flex-wrap gap-6">
               <div className="space-y-1">
                 <Label htmlFor="brand_primary">{S.primaryColour}</Label>

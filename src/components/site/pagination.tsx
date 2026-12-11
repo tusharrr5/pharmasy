@@ -31,9 +31,9 @@ export function Pagination({
   };
   const from = total === 0 ? 0 : (page - 1) * pageSize + 1;
   const to = Math.min(total, page * pageSize);
-  const linkCls = "inline-flex min-h-11 items-center gap-1 rounded-lg border border-input bg-card px-3 text-sm font-semibold hover:bg-muted";
+  const linkCls = "inline-flex min-h-11 items-center gap-1 rounded-lg border border-border bg-card px-3.5 text-sm font-semibold transition-colors duration-200 hover:border-input hover:bg-muted";
   return (
-    <nav aria-label="Pagination" className="flex flex-col items-center justify-between gap-3 sm:flex-row no-print">
+    <nav aria-label={t.site.register.pagination} className="flex flex-col items-center justify-between gap-3 sm:flex-row no-print">
       <p className="text-sm text-muted-foreground" aria-live="polite">
         {fmt(t.common.showing, { from: formatNumber(from, locale), to: formatNumber(to, locale), total: formatNumber(total, locale) })}
       </p>
@@ -49,7 +49,7 @@ export function Pagination({
             {t.common.previous}
           </span>
         )}
-        <span className="px-2 text-sm tabular-nums">{fmt(t.common.page, { page, pages })}</span>
+        <span className="px-2 text-sm text-muted-foreground tabular-nums">{fmt(t.common.page, { page, pages })}</span>
         {page < pages ? (
           <Link className={linkCls} href={href(page + 1)} rel="next">
             {t.common.next}

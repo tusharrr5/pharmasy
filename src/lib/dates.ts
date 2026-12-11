@@ -41,6 +41,22 @@ export function formatExpiry(value: string | null | undefined, locale: Locale = 
     .format(new Date(Date.UTC(y, m - 1, 1)));
 }
 
+export type ExpiryStatus = "valid" | "near" | "expired" | "none";
+
+/**
+ * Expiry status of one batch, evaluated in IST. Stored expiry dates are calendar dates;
+ * month-only expiries are stored as the last day of that month, so nothing is invented here.
+ *   expired: before today · near: today … today + nearDays · valid: later · none: not published
+ */
+export function expiryStatus(value: string | null | undefined, nearDays: number, now: Date = new Date()): ExpiryStatus {
+  if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return "none";
+  const today = todayIST(now);
+  if (value < today) return "expired";
+  const [y, m, d] = today.split("-").map(Number) as [number, number, number];
+  const limit = new Date(Date.UTC(y, m - 1, d + Math.max(0, nearDays))).toISOString().slice(0, 10);
+  return value <= limit ? "near" : "valid";
+}
+
 /** Today's calendar date in IST as YYYY-MM-DD. */
 export function todayIST(now: Date = new Date()): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: IST_TIMEZONE, year: "numeric", month: "2-digit", day: "2-digit" }).format(now);

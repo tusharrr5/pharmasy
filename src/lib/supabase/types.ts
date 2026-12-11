@@ -41,6 +41,10 @@ export type PublicPharmacyProfile = {
   stock_data_published_at: string | null;
   stock_record_count: number;
   profile_updated_at: string;
+  /** Optional per-pharmacy hero image (public-assets bucket); a bundled image is used otherwise. */
+  hero_image_path: string | null;
+  /** Days before expiry at which stock is shown as "near expiry". */
+  near_expiry_days: number;
 };
 
 export type PublicLicence = {
@@ -120,6 +124,7 @@ export type PharmacyRow = Omit<
   | "stock_data_published_at"
   | "stock_record_count"
   | "profile_updated_at"
+  | "near_expiry_days"
 > & {
   is_published: boolean;
   current_snapshot_id: string | null;

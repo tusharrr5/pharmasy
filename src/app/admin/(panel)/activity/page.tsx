@@ -46,7 +46,7 @@ export default async function ActivityPage({ searchParams }: { searchParams: Pro
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-bold">{A.title}</h1>
+        <h1 className="font-display text-[28px] font-semibold leading-tight text-foreground sm:text-[32px]">{A.title}</h1>
         <p className="text-sm text-muted-foreground">{A.intro}</p>
       </div>
       <Card>

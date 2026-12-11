@@ -124,6 +124,7 @@ export const pharmacySettingsSchema = z.object({
 export const disclosureSettingsSchema = z.object({
   public_inventory_fields: z.array(z.enum(PUBLIC_FIELD_OPTIONS)).max(PUBLIC_FIELD_OPTIONS.length),
   low_stock_threshold: z.coerce.number().int().min(0).max(100000),
+  near_expiry_days: z.coerce.number().int().min(0).max(365),
   show_price_list: checkbox,
   price_list_note: optText(1000),
   disclosure_note: optText(2000),

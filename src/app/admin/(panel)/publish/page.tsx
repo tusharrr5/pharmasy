@@ -63,7 +63,7 @@ export default async function PublishPage({ searchParams }: { searchParams: Prom
 
   return (
     <div className="space-y-5">
-      <h1 className="text-2xl font-bold">{t.admin.publish.title}</h1>
+      <h1 className="font-display text-[28px] font-semibold leading-tight text-foreground sm:text-[32px]">{t.admin.publish.title}</h1>
       <ol className="grid gap-2 text-sm sm:grid-cols-3">
         <li className="rounded-lg border border-border bg-card p-3"><Link href="/admin/inventory" className="font-semibold text-brand underline">{t.admin.publish.step1}</Link></li>
         <li className="rounded-lg border border-brand bg-brand-soft p-3 font-semibold">{t.admin.publish.step2}</li>

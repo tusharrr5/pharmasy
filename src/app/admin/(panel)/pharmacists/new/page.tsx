@@ -11,7 +11,7 @@ export default async function NewPharmacistPage() {
   return (
     <div className="space-y-4">
       <Link href="/admin/pharmacists" className="text-sm text-brand underline">← {t.common.back}</Link>
-      <h1 className="text-2xl font-bold">{t.admin.pharmacists.add}</h1>
+      <h1 className="font-display text-[28px] font-semibold leading-tight text-foreground sm:text-[32px]">{t.admin.pharmacists.add}</h1>
       <Card><CardContent className="pt-5"><PharmacistForm action={savePharmacist} t={t} d={{}} /></CardContent></Card>
     </div>
   );

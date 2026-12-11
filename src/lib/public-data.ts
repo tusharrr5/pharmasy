@@ -74,6 +74,7 @@ export type InventoryQuery = {
   q?: string;
   manufacturer?: string;
   availability?: string;
+  expiry?: string;
   page: number;
   pageSize: number;
 };
@@ -88,6 +89,7 @@ export const searchInventory = (slug: string, pharmacyId: string, query: Invento
         p_query: query.q ?? null,
         p_manufacturer: query.manufacturer ?? null,
         p_availability: query.availability ?? null,
+        p_expiry: query.expiry ?? null,
         p_limit: query.pageSize,
         p_offset: (query.page - 1) * query.pageSize,
       });

@@ -32,7 +32,7 @@ export default async function EditMedicinePage({ params }: { params: Promise<{ i
   return (
     <div className="space-y-4">
       <Link href="/admin/inventory" className="text-sm text-brand underline">← {t.common.back}</Link>
-      <h1 className="text-2xl font-bold">{t.admin.inventory.edit}</h1>
+      <h1 className="font-display text-[28px] font-semibold leading-tight text-foreground sm:text-[32px]">{t.admin.inventory.edit}</h1>
       {row.archived_at ? <Alert variant="warning">{t.admin.common.archived}</Alert> : null}
       <Card>
         <CardContent className="pt-5">

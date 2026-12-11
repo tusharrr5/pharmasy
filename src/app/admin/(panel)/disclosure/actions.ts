@@ -23,6 +23,7 @@ export async function saveDisclosure(_prev: ActionState, fd: FormData): Promise<
     .update({
       public_inventory_fields: [...new Set(v.public_inventory_fields)],
       low_stock_threshold: v.low_stock_threshold,
+      near_expiry_days: v.near_expiry_days,
       show_price_list: v.show_price_list,
       price_list_note: v.price_list_note,
       disclosure_note: v.disclosure_note,

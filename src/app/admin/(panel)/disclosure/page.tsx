@@ -21,7 +21,7 @@ export default async function DisclosureSettingsPage() {
 
   return (
     <div className="space-y-5">
-      <h1 className="text-2xl font-bold">{D.title}</h1>
+      <h1 className="font-display text-[28px] font-semibold leading-tight text-foreground sm:text-[32px]">{D.title}</h1>
       <ActionForm action={saveDisclosure} className="space-y-5" testId="disclosure-form">
         <Card>
           <CardHeader><CardTitle>{D.fields}</CardTitle></CardHeader>
@@ -42,6 +42,7 @@ export default async function DisclosureSettingsPage() {
             </fieldset>
             <div className="max-w-xs">
               <TextField name="low_stock_threshold" label={D.lowStock} type="number" min={0} max={100000} defaultValue={(s?.low_stock_threshold as number) ?? 10} />
+              <TextField name="near_expiry_days" label={D.nearExpiry} type="number" min={0} max={365} defaultValue={(s?.near_expiry_days as number) ?? 60} hint={D.nearExpiryHelp} />
             </div>
             <CheckField name="show_price_list" label={D.showPriceList} defaultChecked={Boolean(s?.show_price_list)} />
             <TextField name="price_list_note" label={D.priceNote} multiline maxLength={1000} defaultValue={s?.price_list_note as string | null} optionalLabel={t.common.optional} />

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { PageTitle } from "@/components/site/bits";
-import { Card, CardContent } from "@/components/ui/card";
+import { PageShell, PageTitle } from "@/components/site/bits";
 import { getDictionary } from "@/lib/i18n";
 import { fmt } from "@/lib/i18n/format";
 import { privacyContent } from "@/lib/i18n/privacy";
@@ -13,22 +12,20 @@ export default async function PrivacyPage() {
   if (!bundle) return null;
   const { t, locale } = await getDictionary(bundle.profile.default_language);
   return (
-    <>
+    <PageShell>
       <PageTitle title={t.privacy.title} />
-      <Card>
-        <CardContent className="space-y-5 pt-4 sm:pt-5">
-          {privacyContent[locale].map((section) => (
-            <section key={section.h} className="space-y-2">
-              <h2 className="text-lg font-semibold">{section.h}</h2>
-              {section.p.map((para) => (
-                <p key={para.slice(0, 40)} className="text-sm leading-relaxed text-foreground/90">
-                  {fmt(para, { name: bundle.profile.legal_name })}
-                </p>
-              ))}
-            </section>
-          ))}
-        </CardContent>
-      </Card>
-    </>
+      <article className="max-w-3xl space-y-7 rounded-xl border border-border bg-card p-6 shadow-[var(--shadow-card)] sm:p-8">
+        {privacyContent[locale].map((section) => (
+          <section key={section.h} className="space-y-2">
+            <h2 className="font-display text-xl font-semibold text-foreground">{section.h}</h2>
+            {section.p.map((para) => (
+              <p key={para.slice(0, 40)} className="text-[15px] leading-relaxed text-foreground/90">
+                {fmt(para, { name: bundle.profile.legal_name })}
+              </p>
+            ))}
+          </section>
+        ))}
+      </article>
+    </PageShell>
   );
 }

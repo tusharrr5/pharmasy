@@ -47,8 +47,8 @@ export function contrastRatio(a: string, b: string): number {
   return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
 }
 
-export const DEFAULT_BRAND = "#0B5D3B";
-export const DEFAULT_BRAND_SOFT = "#DDF3E7";
+export const DEFAULT_BRAND = "#104B38";
+export const DEFAULT_BRAND_SOFT = "#DCEBE1";
 
 /**
  * CSS variables for a pharmacy's brand. If the chosen primary colour is too

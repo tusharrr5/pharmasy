@@ -53,7 +53,7 @@ export default async function AdminOverview({ searchParams }: { searchParams: Pr
 
   return (
     <div className="space-y-5">
-      <h1 className="text-2xl font-bold">{fmt(t.admin.overview.greeting, { name: ctx.displayName })}</h1>
+      <h1 className="font-display text-[28px] font-semibold leading-tight text-foreground sm:text-[32px]">{fmt(t.admin.overview.greeting, { name: ctx.displayName })}</h1>
       {sp.error === "not-allowed" ? <Alert variant="danger">{t.admin.common.notAllowed}</Alert> : null}
       {!pharmacy.is_published ? <Alert variant="warning">{t.admin.overview.notPublishedSite}</Alert> : null}
       {stats.has_unpublished_changes ? (

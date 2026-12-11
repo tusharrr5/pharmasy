@@ -58,12 +58,36 @@ export async function saveSettings(_prev: ActionState, fd: FormData): Promise<Ac
     logoPath = null;
   }
 
+  let heroPath: string | null | undefined;
+  const hero = fileFrom(fd, "hero_image");
+  if (hero) {
+    if (!(await rateLimit("upload", `admin:${ctx.user.id}`))) return { ok: false, message: "Too many uploads. Please try again later.", at: Date.now() };
+    try {
+      const prepared = await prepareUpload(hero, "hero");
+      const path = objectPath(pharmacy.id, "hero", prepared.ext);
+      const up = await supabase.storage.from("public-assets").upload(path, prepared.bytes, { contentType: prepared.contentType, upsert: false });
+      if (up.error) return { ok: false, message: t.admin.common.uploadFailed, fieldErrors: { hero_image: t.admin.common.uploadFailed }, at: Date.now() };
+      heroPath = path;
+    } catch (e) {
+      const msg = uploadMessage(e, t);
+      return { ok: false, message: msg, fieldErrors: { hero_image: msg }, at: Date.now() };
+    }
+  } else if (checkbox.parse(fd.get("remove_hero_image") ?? "")) {
+    heroPath = null;
+  }
+
   const { error } = await supabase
     .from("pharmacies")
-    .update({ ...v, is_published, ...(logoPath !== undefined ? { logo_path: logoPath } : {}) })
+    .update({
+      ...v,
+      is_published,
+      ...(logoPath !== undefined ? { logo_path: logoPath } : {}),
+      ...(heroPath !== undefined ? { hero_image_path: heroPath } : {}),
+    })
     .eq("id", pharmacy.id);
   if (error) return { ok: false, message: friendlyDbError(error, t), at: Date.now() };
   if (logoPath !== undefined && pharmacy.logo_path) await supabase.storage.from("public-assets").remove([pharmacy.logo_path]);
+  if (heroPath !== undefined && pharmacy.hero_image_path) await supabase.storage.from("public-assets").remove([pharmacy.hero_image_path]);
   expirePublicCache(ctx.slug);
   revalidatePath("/admin", "layout");
   return { ok: true, message: t.admin.settings.saved, at: Date.now() };

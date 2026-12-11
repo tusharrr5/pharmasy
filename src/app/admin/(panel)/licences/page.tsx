@@ -81,7 +81,7 @@ export default async function LicencesPage({ searchParams }: { searchParams: Pro
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold">{A.title}</h1>
+        <h1 className="font-display text-[28px] font-semibold leading-tight text-foreground sm:text-[32px]">{A.title}</h1>
         <Link href="/admin/licences/new" className={buttonVariants()}><Plus aria-hidden />{A.add}</Link>
       </div>
       {sp.saved ? <Alert variant="success">{A.saved}</Alert> : null}
